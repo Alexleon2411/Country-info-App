@@ -1,0 +1,55 @@
+@if (countryResource.error()) {
+  <not-found/>
+}
+
+@if (countryResource.hasValue()) {
+  <!-- country-card.component.html -->
+<!-- country-detail.component.html -->
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 p-8">
+  <button (click)="goBack()" class="mb-4 flex items-center text-blue-500 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-500">
+   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+     <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+   </svg>
+   Regresar
+  </button>
+  <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+    <div class="relative">
+      <img class="w-full h-80 object-cover" [src]="countryResource.value().flagSvg" alt="Bandera">
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 p-6">
+        <h1 class="text-3xl font-bold text-white">{{ countryResource.value().name }}</h1>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="flex flex-wrap">
+        <div class="w-full md:w-1/2 p-4">
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Información General</h2>
+          <ul class="mt-4 space-y-2">
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Capital:</span> {{ countryResource.value().capital }}</li>
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Población:</span> {{ countryResource.value().population }}</li>
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Código País:</span> {{ countryResource.value().cca2 }}</li>
+          </ul>
+        </div>
+        <div class="w-full md:w-1/2 p-4">
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Detalles Adicionales</h2>
+          <ul class="mt-4 space-y-2">
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Región:</span> {{ countryResource.value().region }}</li>
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Subregión:</span> {{ countryResource.value().subregion }}</li>
+            <li class="text-gray-600 dark:text-gray-300"><span class="font-semibold">Área:</span> {{ countryResource.value().area}} km²</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-6">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Idiomas</h2>
+        <div class="flex flex-wrap mt-2">
+          <span *ngFor="let language of (countryResource.value()?.languages | keyvalue) ?? []" class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 dark:text-gray-200 mr-2 mb-2">
+            {{ language.value }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+}

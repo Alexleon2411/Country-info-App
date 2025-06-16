@@ -1,0 +1,9 @@
+<country-search-input placeholder="Buscar por capital de pais " (value)="query.set($event)"/>
+
+<country-list
+  [countries]="countryResource.value() ?? []"
+  [isEmpty]="countryResource.value()?.length === 0"
+  [isLoading]="countryResource.isLoading()"
+  [errorMessage]="countryResource.error()"
+/>
+
